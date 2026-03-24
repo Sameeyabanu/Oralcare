@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin — Disease Statistics</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            padding: 24px;
+            background: #061428;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .card {
+            background: rgba(15, 57, 120, 0.9);
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .chart-wrap {
+            width: 100%;
+            height: 420px;
+        }
+
+        .small {
+            font-size: 0.9rem;
+            opacity: 0.85
+        }
+
+        .back {
+            color: #00d4ff;
+            text-decoration: none
+        }
+
+        .logout {
+            background: #ff4757;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header>div {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .chart-wrap {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <div class="title">Disease Detection — Admin Analytics</div>
+                <div class="small">Bar chart of detected conditions from users</div>
+            </div>
+            <div>
+                <button id="refreshBtn" class="nav-btn">Refresh</button>
+                <a href="admin_dashboard.html" class="nav-btn" style="text-decoration:none;display:inline-block">⬅
+                    Dashboard</a>
+                <button id="logoutBtn" class="logout">Logout</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <canvas id="diseaseChart" class="chart-wrap"></canvas>
+        </div>
+
+        <div class="card" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
+            <div id="totalRecords" class="small"></div>
+            <div id="uniqueUsers" class="small"></div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+            <div class="title" style="font-size: 1.1rem; margin-bottom: 12px;">Local History Database</div>
+            <div style="overflow-x: auto;">
+                <table id="historyTable"
+                    style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+                            <th style="padding: 8px;">Date</th>
+                            <th style="padding: 8px;">User</th>
+                            <th style="padding: 8px;">Disease</th>
+                            <th style="padding: 8px;">Severity</th>
+                            <th style="padding: 8px;">Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Restrict to admin only
+        if (sessionStorage.getItem('isLoggedIn') !== 'true' || sessionStorage.getItem('userType') !== 'admin') {
+            window.location.href = 'login.html';
+        }
+
+        function aggregateRecords(records) {
+            const counts = {};
+            records.forEach(r => {
+                const name = r.disease || 'Unknown';
+                counts[name] = (counts[name] || 0) + 1;
+            });
+            return counts;
+        }
+
+        function renderChart() {
+            const raw = JSON.parse(localStorage.getItem('diseaseRecords')) || [];
+            const counts = aggregateRecords(raw);
+            const labels = Object.keys(counts);
+            const data = labels.map(l => counts[l]);
+
+            const ctx = document.getElementById('diseaseChart').getContext('2d');
+            if (window._diseaseChart) window._diseaseChart.destroy();
+            window._diseaseChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Detections',
+                        data: data,
+                        backgroundColor: labels.map((_, i) => `hsl(${(i * 45) % 360} 70% 55%)`),
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            document.getElementById('totalRecords').innerText = 'Total records: ' + raw.length;
+            const users = new Set(raw.map(r => r.email));
+            document.getElementById('uniqueUsers').innerText = 'Unique users: ' + users.size;
+
+            const tbody = document.getElementById('historyTableBody');
+            tbody.innerHTML = '';
+            // Render local history table, newest first
+            [...raw].reverse().forEach(r => {
+                const tr = document.createElement('tr');
+                tr.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+
+                const dDate = document.createElement('td');
+                dDate.style.padding = '8px';
+                dDate.innerText = r.date ? new Date(r.date).toLocaleString() : (r.timestamp ? new Date(r.timestamp).toLocaleString() : '—');
+
+                const dUser = document.createElement('td');
+                dUser.style.padding = '8px';
+                dUser.innerText = r.email || '—';
+
+                const dDisease = document.createElement('td');
+                dDisease.style.padding = '8px';
+                dDisease.innerText = r.disease || '—';
+
+                const dSeverity = document.createElement('td');
+                dSeverity.style.padding = '8px';
+                dSeverity.innerText = r.severity ? r.severity.toUpperCase() : '—';
+
+                const dConf = document.createElement('td');
+                dConf.style.padding = '8px';
+                dConf.innerText = r.confidence ? r.confidence + '%' : '—';
+
+                tr.appendChild(dDate);
+                tr.appendChild(dUser);
+                tr.appendChild(dDisease);
+                tr.appendChild(dSeverity);
+                tr.appendChild(dConf);
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('refreshBtn').addEventListener('click', renderChart);
+        // backBtn removed – inline <a> link used instead
+        document.getElementById('logoutBtn').addEventListener('click', function () { sessionStorage.clear(); window.location.href = 'login.html'; });
+
+        renderChart();
+    </script>
+</body>
+
+</html>

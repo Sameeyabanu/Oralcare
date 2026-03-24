@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Analyze dental X-rays using AI - Detect tooth diseases, get health recommendations, and book appointments with ORAL CARE AI.">
+    <title>AI Dental Diagnosis - ORAL CARE-X-AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/animations.css">
+    <link rel="stylesheet" href="assets/enhancements.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', var(--font-main);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #0066cc 50%, #00a8e8 75%, #1e3c72 100%) !important;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🦷</span>
+            <span>ORAL CARE-X-AI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-lang="nav_home">Home</a></li>
+            <li><a href="diseases.html" data-lang="nav_diseases">Diseases</a></li>
+            <li><a href="analyze.html" class="active" data-lang="nav_analyze">Analyze</a></li>
+            <li><a href="appointment.html" data-lang="nav_appointment">Book Appointment</a></li>
+            <li><a href="contact.html" data-lang="nav_contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <select id="language-selector" class="lang-selector" onchange="Translations.set(this.value)">
+                <option value="en">🇺🇸 English</option>
+                <option value="hi">🇮🇳 हिंदी</option>
+                <option value="ml">🇮🇳 മലയാളം</option>
+                <option value="mr">🇮🇳 मराठी</option>
+                <option value="ta">🇮🇳 தமிழ்</option>
+                <option value="kn">🇮🇳 ಕನ್ನಡ</option>
+            </select>
+            <a href="login.html" class="nav-btn" data-lang="nav_login" id="loginBtn">Login</a>
+            <div id="userProfile" style="display:none; align-items:center; gap:10px; color:white;">
+                <a href="admin_dashboard.html" id="adminNavLink" class="nav-btn"
+                    style="display:none;background:linear-gradient(135deg,#ff4757,#ff6b81);border:none;padding:6px 12px;font-size:0.82rem;">🛡️
+                    Admin</a>
+                <img id="userAvatar" src="" alt="avatar"
+                    style="width:34px;height:34px;border-radius:50%;object-fit:cover;">
+                <span id="userName" style="font-weight:600;"></span>
+                <button id="logoutBtn" class="nav-btn" style="padding:6px 10px;">Logout</button>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div
+            style="display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 20px;">
+            <div>
+                <h1 data-lang="analyze_title">Dental X-ray Analysis</h1>
+                <p data-lang="analyze_subtitle">Upload your dental X-rays for AI-powered disease detection and
+                    recommendations
+                </p>
+            </div>
+            <div
+                style="max-width: 140px; border: none; padding: 0; background: transparent; margin: 0; position: relative;">
+                <img src="Maleeha.png" alt="Maleeha"
+                    style="width: 100%; height: auto; border: none; display: block; background: transparent; filter: drop-shadow(0 20px 40px rgba(0, 20, 50, 0.6)) drop-shadow(0 10px 20px rgba(0, 100, 200, 0.3)); opacity: 0.95; mix-blend-mode: screen; box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.1), 0 0 50px rgba(0, 212, 255, 0.15); border-radius: 50%;" />
+            </div>
+        </div>
+    </section>
+
+    <!-- CNN Algorithm Instructions Section -->
+    <section class="cnn-instructions-section">
+        <div class="cnn-instructions-container">
+            <div class="cnn-header">
+                <h2>🧠 How Our CNN Algorithm Works</h2>
+                <p>Our Convolutional Neural Network (CNN) has been trained on thousands of dental images to accurately
+                    detect oral diseases. Follow the simple steps below to get your AI-powered analysis.</p>
+            </div>
+
+            <!-- How To Use Cards -->
+            <div class="cnn-steps-grid">
+                <!-- Upload Photo -->
+                <div class="cnn-step-card">
+                    <div class="cnn-step-icon">📸</div>
+                    <div class="cnn-step-number">Method 1</div>
+                    <h3>Upload a Photo</h3>
+                    <ul class="cnn-step-list">
+                        <li>📂 Click <strong>"Select X-ray File"</strong> below</li>
+                        <li>🖼️ Choose a <strong>JPG, PNG, or WebP</strong> image from your device</li>
+                        <li>📏 File size must be <strong>under 10 MB</strong></li>
+                        <li>💡 For best results, use a <strong>clear, well-lit dental photo</strong> or an official
+                            X-ray image</li>
+                        <li>🔍 Our CNN will scan for cavities, gum disease, oral cancer, and more</li>
+                    </ul>
+                </div>
+
+                <!-- Use Camera -->
+                <div class="cnn-step-card">
+                    <div class="cnn-step-icon">📷</div>
+                    <div class="cnn-step-number">Method 2</div>
+                    <h3>Use Your Camera</h3>
+                    <ul class="cnn-step-list">
+                        <li>🎥 Click <strong>"Use Camera"</strong> to open your device camera</li>
+                        <li>💡 Ensure good <strong>lighting</strong> for an accurate capture</li>
+                        <li>😁 Open your mouth wide and <strong>position your teeth</strong> within the frame</li>
+                        <li>📸 Press <strong>"Capture"</strong> to take the photo</li>
+                        <li>🤖 The CNN model will instantly begin analysis on the captured image</li>
+                    </ul>
+                </div>
+
+                <!-- CNN Pipeline Info -->
+                <div class="cnn-step-card cnn-algorithm-card">
+                    <div class="cnn-step-icon">🧬</div>
+                    <div class="cnn-step-number">CNN Pipeline</div>
+                    <h3>What Happens Inside</h3>
+                    <ul class="cnn-step-list">
+                        <li>⚙️ <strong>Pre-processing:</strong> Image normalized &amp; resized to 224×224 px</li>
+                        <li>🔲 <strong>Feature Extraction:</strong> Conv layers detect edges, textures &amp; patterns
+                        </li>
+                        <li>📊 <strong>Pooling Layers:</strong> Reduce dimensions while retaining key features</li>
+                        <li>🔗 <strong>Fully Connected:</strong> Maps features to disease categories</li>
+                        <li>✅ <strong>Softmax Output:</strong> Produces confidence scores for each condition</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Disease Detection Info -->
+            <div class="cnn-disease-banner">
+                <div class="cnn-disease-icon">🦷</div>
+                <div class="cnn-disease-text">
+                    <h3>Detectable Conditions</h3>
+                    <div class="cnn-tags">
+                        <span class="cnn-tag">Dental Cavities</span>
+                        <span class="cnn-tag">Gum Disease (Gingivitis)</span>
+                        <span class="cnn-tag">Periodontitis</span>
+                        <span class="cnn-tag">Oral Thrush</span>
+                        <span class="cnn-tag">Bruxism (Teeth Grinding)</span>
+                        <span class="cnn-tag">Oral Cancer</span>
+                        <span class="cnn-tag">Tooth Abscess</span>
+                        <span class="cnn-tag">Tooth Sensitivity</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cnn-disclaimer">
+                ⚠️ <strong>Disclaimer:</strong> This AI tool is for informational purposes only and does not replace
+                professional dental advice. Please consult a qualified dentist for a confirmed diagnosis and treatment
+                plan.
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Analysis Section -->
+    <section class="analyze-section">
+        <div class="analyze-container">
+            <!-- Upload Area -->
+            <div class="upload-panel">
+                <h2 data-lang="analyze_upload">Upload X-ray Image</h2>
+
+                <div class="upload-area" id="upload-area" ondrop="handleDrop(event)" ondragover="handleDragOver(event)"
+                    ondragleave="handleDragLeave(event)" onclick="document.getElementById('xray-input').click()"
+                    style="cursor: pointer;">
+                    <div class="upload-content">
+                        <div class="upload-icon">📸</div>
+                        <h3 data-lang="analyze_drag_drop">Drag & Drop Your X-ray</h3>
+                        <p data-lang="analyze_or_click">or click to browse</p>
+                        <input type="file" id="xray-input" accept="image/*" onchange="handleFileSelect(event)"
+                            onclick="event.stopPropagation()" hidden>
+                    </div>
+                </div>
+
+                <button class="upload-btn" onclick="document.getElementById('xray-input').click()"
+                    data-lang="analyze_select_file">Select X-ray File</button>
+
+                <!-- Camera Controls -->
+                <button class="upload-btn" id="cameraBtn" onclick="toggleCamera()" data-lang="analyze_use_camera">Use
+                    Camera</button>
+
+                <div id="camera-container" style="display:none;margin-top:12px">
+                    <video id="camera-video" autoplay playsinline
+                        style="width:100%;border-radius:8px;background:#000"></video>
+                    <div style="display:flex;gap:8px;margin-top:8px">
+                        <button class="upload-btn" onclick="captureCamera()" id="captureBtn">Capture</button>
+                        <button class="upload-btn" onclick="stopCamera()" id="stopCameraBtn">Stop Camera</button>
+                    </div>
+                </div>
+
+                <!-- Supported formats info -->
+                <div class="format-info">
+                    <p data-lang="analyze_supported">✓ Supported: JPG, PNG, GIF, WebP</p>
+                    <p data-lang="analyze_file_size">✓ Max file size: 10MB</p>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="results-panel" id="results-panel" style="display: none;">
+                <div class="results-header">
+                    <h2 data-lang="analyze_results">Analysis Results</h2>
+                    <button class="close-btn" onclick="resetAnalysis()" data-lang="btn_new_analysis">New
+                        Analysis</button>
+                </div>
+
+                <!-- Preview Image -->
+                <div class="image-preview">
+                    <img id="preview-image" src="" alt="X-ray Preview">
+                </div>
+
+                <!-- AI Analysis Results -->
+                <div class="analysis-results">
+                    <div class="result-section">
+                        <h3 data-lang="analyze_detected_diseases">Detected Issues</h3>
+                        <div id="disease-results" class="disease-results">
+                            <!-- Diseases will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Confidence Meter -->
+                    <div class="result-section">
+                        <h3 data-lang="analyze_confidence">Analysis Confidence</h3>
+                        <div class="confidence-meter">
+                            <div class="confidence-bar" id="confidence-bar" style="width: 0%"></div>
+                        </div>
+                        <span id="confidence-text" class="confidence-text">0%</span>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="result-section">
+                        <h3 data-lang="analyze_recommendations">Health Recommendations</h3>
+                        <div id="recommendations" class="recommendations-list">
+                            <!-- Recommendations will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Oral Health Tips -->
+                    <div class="result-section">
+                        <h3 data-lang="analyze_tips">Oral Health Tips</h3>
+                        <div id="oral-tips" class="oral-tips-list">
+                            <!-- Daily tips will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Precautions -->
+                    <div class="result-section">
+                        <h3 data-lang="analyze_precautions">Preventive Precautions</h3>
+                        <div id="precautions" class="precautions-list">
+                            <!-- Precautions will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Severity Level -->
+                    <div class="result-section severity-section">
+                        <h3 data-lang="analyze_severity">Severity Level</h3>
+                        <div id="severity-badge" class="severity-badge severity-mild">
+                            <!-- Severity will be shown here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="bookAppointment()" data-lang="btn_book_appointment">
+                        🗓️ Book Doctor Appointment
+                    </button>
+                    <button class="btn-secondary" onclick="downloadReport()" data-lang="btn_download_report">
+                        📥 Download Report
+                    </button>
+                </div>
+
+                <!-- Audio Diagnosis Explanation -->
+                <div id="audioExplainWrap"
+                    style="display:none;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);">
+                    <p style="font-size:0.8rem;color:rgba(255,255,255,.5);margin-bottom:8px;">🔊 AI Voice Explanation
+                    </p>
+                    <button class="audio-explain-btn" id="audioExplainBtn" onclick="toggleAudioExplain()">
+                        <span class="audio-icon">🔊</span> Play Audio Explanation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Video Section (existing learning section enhanced) -->
+    <div id="eduVideosWrapper" class="video-edu-section"></div>
+
+    <!-- 3D Tooth Visualization Section -->
+    <section style="max-width:1100px;margin:0 auto 60px;padding:0 20px;">
+        <div
+            style="background:rgba(255,255,255,.05);border:1px solid rgba(14,165,233,.15);border-radius:20px;padding:32px 32px 24px;">
+            <div style="text-align:center;margin-bottom:20px;">
+                <h3
+                    style="font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,#fff 30%,#7dd3fc 70%,#2dd4bf 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;">
+                    🧬 Interactive 3D Tooth Model</h3>
+                <p style="color:rgba(255,255,255,.6);font-size:0.88rem;max-width:500px;margin:0 auto;">Explore the 3D
+                    model below. After your analysis, detected cavity areas will be highlighted in red.</p>
+            </div>
+            <div id="threeDToothViewer"
+                style="height:340px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,rgba(14,165,233,.04),rgba(13,148,136,.04));cursor:grab;border:1px solid rgba(14,165,233,.12);">
+            </div>
+            <p style="text-align:center;font-size:0.72rem;color:rgba(255,255,255,.3);margin-top:10px;">🖱️ Move mouse
+                over model to rotate &nbsp;•&nbsp; Powered by Three.js WebGL</p>
+        </div>
+    </section>
+
+    <!-- Disease Information Modal -->
+    <div class="modal" id="disease-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeDiseaseModal()">&times;</span>
+            <div id="modal-disease-info">
+                <!-- Disease details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ Recent Analysis History Section ═══ -->
+    <section class="analyze-history-section" id="analysisHistorySection">
+        <div class="history-container">
+            <div class="history-header">
+                <div class="history-title-wrap">
+                    <h2>📋 Recent Analysis History</h2>
+                    <p>Your locally saved dental analysis results with actual tooth images</p>
+                </div>
+                <div class="history-actions">
+                    <button class="history-refresh-btn" onclick="loadAnalysisHistory()">🔄 Refresh</button>
+                    <button class="history-clear-btn" onclick="clearAnalysisHistory()">🗑️ Clear</button>
+                </div>
+            </div>
+            <div class="history-gallery" id="analysisHistoryGallery">
+                <div style="text-align:center;padding:40px;color:rgba(255,255,255,0.5);">
+                    <div style="font-size:48px;margin-bottom:12px;">🦷</div>
+                    <p>No analysis history yet. Upload or capture a tooth image above to get started!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .analyze-history-section {
+            max-width: 1200px;
+            margin: 40px auto 60px;
+            padding: 0 20px;
+        }
+
+        .history-container {
+            background: rgba(15, 40, 80, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .history-title-wrap h2 {
+            font-size: 1.3rem;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .history-title-wrap p {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .history-refresh-btn,
+        .history-clear-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .history-refresh-btn {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.3);
+            color: #00d4ff;
+        }
+
+        .history-refresh-btn:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .history-clear-btn {
+            background: rgba(255, 71, 87, 0.1);
+            border-color: rgba(255, 71, 87, 0.3);
+            color: #ff6b81;
+        }
+
+        .history-clear-btn:hover {
+            background: rgba(255, 71, 87, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .history-gallery {
+            padding: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .history-card {
+            background: rgba(10, 30, 60, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .history-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 212, 255, 0.4);
+            box-shadow: 0 16px 40px rgba(0, 102, 204, 0.25);
+        }
+
+        .history-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .history-card-body {
+            padding: 16px;
+        }
+
+        .history-card-user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .history-card-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0066cc, #00d4ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .history-card-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .history-card-email {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .history-card-date {
+            font-size: 0.75rem;
+            color: #00d4ff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .history-card-diseases {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .history-disease-chip {
+            font-size: 0.72rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .history-disease-chip.severity-low {
+            background: rgba(0, 255, 136, 0.12);
+            color: #69f0ae;
+            border: 1px solid rgba(0, 255, 136, 0.25);
+        }
+
+        .history-disease-chip.severity-medium {
+            background: rgba(255, 167, 38, 0.12);
+            color: #ffa726;
+            border: 1px solid rgba(255, 167, 38, 0.25);
+        }
+
+        .history-disease-chip.severity-high {
+            background: rgba(255, 71, 87, 0.12);
+            color: #ff6b81;
+            border: 1px solid rgba(255, 71, 87, 0.25);
+        }
+
+        .history-disease-chip.severity-critical {
+            background: rgba(244, 67, 54, 0.15);
+            color: #ef5350;
+            border: 1px solid rgba(244, 67, 54, 0.35);
+        }
+
+        .history-card-confidence {
+            margin-top: 10px;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .history-card-confidence strong {
+            color: #4ade80;
+        }
+
+        /* History Image Modal */
+        .history-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .history-modal-overlay.open {
+            display: flex;
+        }
+
+        .history-modal-card {
+            background: linear-gradient(145deg, #0f2847, #0a1628);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 18px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: scale(0.92) translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .history-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .history-modal-close:hover {
+            background: rgba(255, 71, 87, 0.3);
+        }
+
+        .history-modal-img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            background: #000;
+            border-radius: 18px 18px 0 0;
+        }
+
+        .history-modal-details {
+            padding: 24px;
+        }
+
+        .history-modal-details h3 {
+            color: #00d4ff;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .history-modal-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            font-size: 0.88rem;
+        }
+
+        .history-modal-detail-row .label {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .history-modal-detail-row .value {
+            color: white;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .history-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .history-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+
+    <!-- History Image Modal -->
+    <div class="history-modal-overlay" id="historyImageModal">
+        <div class="history-modal-card">
+            <button class="history-modal-close" onclick="closeHistoryModal()">×</button>
+            <img class="history-modal-img" id="historyModalImage" src="" alt="Tooth Analysis Image" />
+            <div class="history-modal-details" id="historyModalDetails"></div>
+        </div>
+    </div>
+
+    <script>
+        // Load and display analysis history from localStorage
+        function loadAnalysisHistory() {
+            const gallery = document.getElementById('analysisHistoryGallery');
+            const history = JSON.parse(localStorage.getItem('analysisHistory')) || [];
+
+            if (history.length === 0) {
+                gallery.innerHTML = `
+                    <div style="text-align:center;padding:40px;color:rgba(255,255,255,0.5);grid-column:1/-1;">
+                        <div style="font-size:48px;margin-bottom:12px;">🦷</div>
+                        <p>No analysis history yet. Upload or capture a tooth image above to get started!</p>
+                    </div>`;
+                return;
+            }
+
+            // Show most recent first
+            const reversed = [...history].reverse();
+            let html = '';
+
+            reversed.forEach((entry, idx) => {
+                const realIdx = history.length - 1 - idx;
+                const diseases = entry.diseases || [];
+                const diseaseChips = diseases.map(d =>
+                    `<span class="history-disease-chip severity-${d.severity || 'low'}">${d.icon || '🦷'} ${d.name || 'Unknown'}</span>`
+                ).join('');
+                const avgConf = diseases.length > 0
+                    ? Math.round(diseases.reduce((a, d) => a + (d.confidence || 0), 0) / diseases.length)
+                    : 0;
+                const dateStr = entry.timestamp ? new Date(entry.timestamp).toLocaleDateString() : '—';
+                const timeStr = entry.timestamp ? new Date(entry.timestamp).toLocaleTimeString() : '—';
+                const initial = (entry.userName || 'G').charAt(0).toUpperCase();
+
+                html += `
+                <div class="history-card" onclick="openHistoryDetail(${realIdx})">
+                    <img class="history-card-img" src="${entry.image || ''}" alt="Tooth image" onerror="this.style.display='none'" />
+                    <div class="history-card-body">
+                        <div class="history-card-user">
+                            <div class="history-card-avatar">${initial}</div>
+                            <div>
+                                <div class="history-card-name">${escapeHtml(entry.userName || 'Guest')}</div>
+                                <div class="history-card-email">${escapeHtml(entry.email || 'guest')}</div>
+                            </div>
+                        </div>
+                        <div class="history-card-date">📅 ${dateStr} &nbsp; ⏰ ${timeStr}</div>
+                        <div class="history-card-diseases">${diseaseChips || '<span style="color:rgba(255,255,255,0.4);font-size:0.8rem;">No diseases detected</span>'}</div>
+                        <div class="history-card-confidence">AI Confidence: <strong>${avgConf}%</strong></div>
+                    </div>
+                </div>`;
+            });
+
+            gallery.innerHTML = html;
+        }
+
+        function openHistoryDetail(idx) {
+            const history = JSON.parse(localStorage.getItem('analysisHistory')) || [];
+            const entry = history[idx];
+            if (!entry) return;
+
+            const modal = document.getElementById('historyImageModal');
+            const img = document.getElementById('historyModalImage');
+            const details = document.getElementById('historyModalDetails');
+
+            img.src = entry.image || '';
+
+            const diseases = entry.diseases || [];
+            const avgConf = diseases.length > 0
+                ? Math.round(diseases.reduce((a, d) => a + (d.confidence || 0), 0) / diseases.length)
+                : 0;
+            const dateStr = entry.timestamp ? new Date(entry.timestamp).toLocaleString() : '—';
+
+            let html = '<h3>🔍 Analysis Details</h3>';
+            html += `<div class="history-modal-detail-row"><span class="label">Patient</span><span class="value">${escapeHtml(entry.userName || 'Guest')}</span></div>`;
+            html += `<div class="history-modal-detail-row"><span class="label">Email</span><span class="value">${escapeHtml(entry.email || 'guest')}</span></div>`;
+            html += `<div class="history-modal-detail-row"><span class="label">Date & Time</span><span class="value">${dateStr}</span></div>`;
+            html += `<div class="history-modal-detail-row"><span class="label">AI Confidence</span><span class="value" style="color:#4ade80">${avgConf}%</span></div>`;
+
+            if (diseases.length > 0) {
+                html += '<h3 style="margin-top:18px;">🦷 Detected Conditions</h3>';
+                diseases.forEach(d => {
+                    html += `<div class="history-modal-detail-row">
+                        <span class="label">${d.icon || '🦷'} ${escapeHtml(d.name || 'Unknown')}</span>
+                        <span class="value"><span class="history-disease-chip severity-${d.severity || 'low'}">${(d.severity || 'low').toUpperCase()}</span> ${(d.confidence || 0)}%</span>
+                    </div>`;
+                });
+            }
+
+            details.innerHTML = html;
+            modal.classList.add('open');
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyImageModal').classList.remove('open');
+        }
+
+        document.getElementById('historyImageModal').addEventListener('click', function (e) {
+            if (e.target === this) closeHistoryModal();
+        });
+
+        function clearAnalysisHistory() {
+            if (confirm('⚠️ This will delete all your local analysis history. Are you sure?')) {
+                localStorage.removeItem('analysisHistory');
+                loadAnalysisHistory();
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text || '';
+            return div.innerHTML;
+        }
+
+        // Load history on page load
+        document.addEventListener('DOMContentLoaded', loadAnalysisHistory);
+    </script>
+
+    <!-- ═══ Dental Health Audio Guide Section ═══ -->
+    <section id="audioGuideSection" style="max-width:960px;margin:60px auto;padding:0 20px;">
+        <style>
+            .audio-guide-card {
+                background: linear-gradient(145deg, rgba(8, 25, 60, 0.92), rgba(5, 18, 45, 0.95));
+                border: 1px solid rgba(0, 212, 255, 0.22);
+                border-radius: 24px;
+                overflow: hidden;
+                backdrop-filter: blur(16px);
+                box-shadow: 0 30px 80px rgba(0, 40, 100, 0.5), 0 0 60px rgba(0, 212, 255, 0.06);
+            }
+
+            .audio-guide-header {
+                background: linear-gradient(135deg, rgba(0, 102, 204, 0.35), rgba(0, 212, 255, 0.15));
+                padding: 30px 36px 24px;
+                border-bottom: 1px solid rgba(0, 212, 255, 0.12);
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .audio-guide-icon-wrap {
+                width: 60px;
+                height: 60px;
+                border-radius: 16px;
+                background: linear-gradient(135deg, #0066cc, #00d4ff);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+                flex-shrink: 0;
+                box-shadow: 0 8px 24px rgba(0, 212, 255, 0.3);
+            }
+
+            .audio-guide-header-text h2 {
+                font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+                font-size: 1.45rem;
+                font-weight: 800;
+                background: linear-gradient(135deg, #fff 30%, #7dd3fc 70%, #2dd4bf 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 4px;
+            }
+
+            .audio-guide-header-text p {
+                color: rgba(255, 255, 255, .55);
+                font-size: 0.88rem;
+            }
+
+            /* Player */
+            .audio-player-wrap {
+                padding: 28px 36px 20px;
+            }
+
+            .audio-now-playing {
+                display: flex;
+                align-items: flex-start;
+                gap: 16px;
+                background: rgba(255, 255, 255, .04);
+                border: 1px solid rgba(0, 212, 255, .1);
+                border-radius: 16px;
+                padding: 18px 20px;
+                margin-bottom: 20px;
+            }
+
+            .audio-track-icon {
+                font-size: 2.2rem;
+                flex-shrink: 0;
+                width: 52px;
+                height: 52px;
+                background: linear-gradient(135deg, rgba(0, 102, 204, .3), rgba(0, 212, 255, .2));
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .audio-track-info {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .audio-track-title {
+                font-size: 1rem;
+                font-weight: 700;
+                color: #fff;
+                margin-bottom: 4px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .audio-track-subtitle {
+                font-size: 0.8rem;
+                color: rgba(255, 255, 255, .45);
+            }
+
+            /* Waveform */
+            .audio-waveform {
+                display: flex;
+                align-items: center;
+                gap: 3px;
+                height: 28px;
+                margin-top: 10px;
+            }
+
+            .audio-waveform .bar {
+                width: 3px;
+                background: rgba(0, 212, 255, .35);
+                border-radius: 4px;
+                transition: height 0.15s ease;
+            }
+
+            .audio-waveform.playing .bar {
+                background: linear-gradient(180deg, #00d4ff, #0066cc);
+                animation: waveAnim 0.8s ease-in-out infinite alternate;
+            }
+
+            .audio-waveform .bar:nth-child(1) {
+                animation-delay: 0s;
+                height: 6px;
+            }
+
+            .audio-waveform .bar:nth-child(2) {
+                animation-delay: 0.1s;
+                height: 14px;
+            }
+
+            .audio-waveform .bar:nth-child(3) {
+                animation-delay: 0.2s;
+                height: 20px;
+            }
+
+            .audio-waveform .bar:nth-child(4) {
+                animation-delay: 0.05s;
+                height: 16px;
+            }
+
+            .audio-waveform .bar:nth-child(5) {
+                animation-delay: 0.15s;
+                height: 24px;
+            }
+
+            .audio-waveform .bar:nth-child(6) {
+                animation-delay: 0.25s;
+                height: 18px;
+            }
+
+            .audio-waveform .bar:nth-child(7) {
+                animation-delay: 0.1s;
+                height: 12px;
+            }
+
+            .audio-waveform .bar:nth-child(8) {
+                animation-delay: 0.3s;
+                height: 22px;
+            }
+
+            .audio-waveform .bar:nth-child(9) {
+                animation-delay: 0.08s;
+                height: 16px;
+            }
+
+            .audio-waveform .bar:nth-child(10) {
+                animation-delay: 0.18s;
+                height: 10px;
+            }
+
+            .audio-waveform .bar:nth-child(11) {
+                animation-delay: 0.22s;
+                height: 20px;
+            }
+
+            .audio-waveform .bar:nth-child(12) {
+                animation-delay: 0.12s;
+                height: 14px;
+            }
+
+            @keyframes waveAnim {
+                from {
+                    transform: scaleY(0.4);
+                }
+
+                to {
+                    transform: scaleY(1.2);
+                }
+            }
+
+            /* Progress */
+            .audio-progress-wrap {
+                margin-bottom: 18px;
+            }
+
+            .audio-progress-bar-bg {
+                width: 100%;
+                height: 5px;
+                border-radius: 6px;
+                background: rgba(255, 255, 255, .1);
+                cursor: pointer;
+                overflow: hidden;
+            }
+
+            .audio-progress-bar-fill {
+                height: 100%;
+                border-radius: 6px;
+                width: 0%;
+                background: linear-gradient(90deg, #0066cc, #00d4ff);
+                transition: width 0.3s linear;
+            }
+
+            .audio-time-row {
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.74rem;
+                color: rgba(255, 255, 255, .35);
+                margin-top: 6px;
+            }
+
+            /* Controls */
+            .audio-controls {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                margin-bottom: 24px;
+            }
+
+            .audio-ctrl-btn {
+                background: rgba(255, 255, 255, .06);
+                border: 1px solid rgba(255, 255, 255, .1);
+                color: #fff;
+                border-radius: 50%;
+                cursor: pointer;
+                transition: all .25s cubic-bezier(.4, 0, .2, 1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1rem;
+            }
+
+            .audio-ctrl-btn.sm {
+                width: 40px;
+                height: 40px;
+            }
+
+            .audio-ctrl-btn.lg {
+                width: 54px;
+                height: 54px;
+                font-size: 1.3rem;
+                background: linear-gradient(135deg, #0066cc, #00d4ff);
+                border: none;
+                box-shadow: 0 8px 24px rgba(0, 212, 255, .35);
+            }
+
+            .audio-ctrl-btn:hover:not(.lg) {
+                background: rgba(0, 212, 255, .15);
+                border-color: rgba(0, 212, 255, .4);
+                transform: scale(1.1);
+            }
+
+            .audio-ctrl-btn.lg:hover {
+                transform: scale(1.08);
+                box-shadow: 0 12px 30px rgba(0, 212, 255, .5);
+            }
+
+            /* Volume */
+            .audio-vol-row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 24px;
+                justify-content: center;
+            }
+
+            .audio-vol-row span {
+                font-size: 1rem;
+            }
+
+            .audio-vol-slider {
+                -webkit-appearance: none;
+                width: 120px;
+                height: 4px;
+                border-radius: 4px;
+                background: rgba(255, 255, 255, .12);
+                outline: none;
+                cursor: pointer;
+            }
+
+            .audio-vol-slider::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                background: #00d4ff;
+                cursor: pointer;
+                box-shadow: 0 2px 8px rgba(0, 212, 255, .4);
+            }
+
+            /* Speed */
+            .audio-speed-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                justify-content: center;
+                margin-bottom: 24px;
+            }
+
+            .audio-speed-label {
+                font-size: 0.78rem;
+                color: rgba(255, 255, 255, .45);
+            }
+
+            .audio-speed-btn {
+                padding: 4px 12px;
+                border-radius: 20px;
+                border: 1px solid rgba(255, 255, 255, .12);
+                background: transparent;
+                color: rgba(255, 255, 255, .55);
+                font-size: 0.78rem;
+                cursor: pointer;
+                transition: all .2s ease;
+                font-family: 'Inter', sans-serif;
+            }
+
+            .audio-speed-btn.active,
+            .audio-speed-btn:hover {
+                background: rgba(0, 212, 255, .15);
+                border-color: rgba(0, 212, 255, .4);
+                color: #00d4ff;
+            }
+
+            /* Track List */
+            .audio-tracklist {
+                border-top: 1px solid rgba(255, 255, 255, .06);
+                padding: 20px 36px 28px;
+            }
+
+            .audio-tracklist h3 {
+                font-size: 0.82rem;
+                color: rgba(255, 255, 255, .35);
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                margin-bottom: 14px;
+            }
+
+            .audio-track-item {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 11px 14px;
+                border-radius: 12px;
+                cursor: pointer;
+                transition: all .22s ease;
+                margin-bottom: 6px;
+                border: 1px solid transparent;
+            }
+
+            .audio-track-item:hover {
+                background: rgba(0, 212, 255, .06);
+                border-color: rgba(0, 212, 255, .1);
+            }
+
+            .audio-track-item.active-track {
+                background: rgba(0, 102, 204, .18);
+                border-color: rgba(0, 212, 255, .25);
+            }
+
+            .audio-track-num {
+                width: 24px;
+                text-align: center;
+                font-size: 0.8rem;
+                color: rgba(255, 255, 255, .3);
+                flex-shrink: 0;
+            }
+
+            .audio-track-item.active-track .audio-track-num {
+                color: #00d4ff;
+            }
+
+            .audio-track-item-icon {
+                font-size: 1.2rem;
+                flex-shrink: 0;
+            }
+
+            .audio-track-item-name {
+                flex: 1;
+                font-size: 0.9rem;
+                color: rgba(255, 255, 255, .8);
+                font-weight: 500;
+            }
+
+            .audio-track-item.active-track .audio-track-item-name {
+                color: #fff;
+                font-weight: 700;
+            }
+
+            .audio-track-dur {
+                font-size: 0.76rem;
+                color: rgba(255, 255, 255, .3);
+                flex-shrink: 0;
+            }
+
+            .audio-track-item.active-track .audio-track-dur {
+                color: #00d4ff;
+            }
+
+            @media (max-width:600px) {
+
+                .audio-player-wrap,
+                .audio-tracklist {
+                    padding-left: 18px;
+                    padding-right: 18px;
+                }
+
+                .audio-guide-header {
+                    padding: 22px 18px;
+                }
+            }
+        </style>
+
+        <div class="audio-guide-card">
+            <!-- Header -->
+            <div class="audio-guide-header">
+                <div class="audio-guide-icon-wrap">🎧</div>
+                <div class="audio-guide-header-text">
+                    <h2>🦷 Dental Health Audio Guide</h2>
+                    <p>Listen to expert tips on how to keep your teeth healthy — anytime, anywhere!</p>
+                </div>
+            </div>
+
+            <!-- Player -->
+            <div class="audio-player-wrap">
+                <!-- Now Playing -->
+                <div class="audio-now-playing">
+                    <div class="audio-track-icon" id="agTrackIcon">🦷</div>
+                    <div class="audio-track-info">
+                        <div class="audio-track-title" id="agTrackTitle">Brush Your Teeth Properly</div>
+                        <div class="audio-track-subtitle" id="agTrackSub">Dental Health Guide • Tip 1 of 8</div>
+                        <div class="audio-waveform" id="agWaveform">
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress -->
+                <div class="audio-progress-wrap">
+                    <div class="audio-progress-bar-bg" id="agProgressBg">
+                        <div class="audio-progress-bar-fill" id="agProgressFill"></div>
+                    </div>
+                    <div class="audio-time-row">
+                        <span id="agTimeElapsed">0:00</span>
+                        <span id="agTimeDur">—</span>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="audio-controls">
+                    <button class="audio-ctrl-btn sm" title="Previous" onclick="agPrev()">⏮</button>
+                    <button class="audio-ctrl-btn sm" title="Rewind 10s" onclick="agSeek(-10)">⏪</button>
+                    <button class="audio-ctrl-btn lg" id="agPlayBtn" title="Play/Pause"
+                        onclick="agTogglePlay()">▶️</button>
+                    <button class="audio-ctrl-btn sm" title="Forward 10s" onclick="agSeek(10)">⏩</button>
+                    <button class="audio-ctrl-btn sm" title="Next" onclick="agNext()">⏭</button>
+                </div>
+
+                <!-- Volume -->
+                <div class="audio-vol-row">
+                    <span>🔈</span>
+                    <input type="range" class="audio-vol-slider" id="agVolSlider" min="0" max="1" step="0.05" value="1"
+                        oninput="agSetVolume(this.value)" />
+                    <span>🔊</span>
+                </div>
+
+                <!-- Speed -->
+                <div class="audio-speed-row">
+                    <span class="audio-speed-label">Speed:</span>
+                    <button class="audio-speed-btn" onclick="agSetSpeed(0.75, this)">0.75×</button>
+                    <button class="audio-speed-btn active" onclick="agSetSpeed(1, this)">1×</button>
+                    <button class="audio-speed-btn" onclick="agSetSpeed(1.25, this)">1.25×</button>
+                    <button class="audio-speed-btn" onclick="agSetSpeed(1.5, this)">1.5×</button>
+                </div>
+            </div>
+
+            <!-- Track List -->
+            <div class="audio-tracklist">
+                <h3>📋 All Tips</h3>
+                <div id="agTrackList"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            // ─── Track Data ───────────────────────────────────────────────
+            const AG_TRACKS = [
+                {
+                    icon: '🪥', title: 'Brush Your Teeth Properly',
+                    text: `Brush your teeth at least twice a day — once in the morning and once before bed. 
+                       Use a soft-bristled toothbrush and fluoride toothpaste. 
+                       Hold the brush at a 45-degree angle to your gums and use gentle circular motions. 
+                       Brush for at least two full minutes, making sure to clean all surfaces of every tooth. 
+                       Never brush too hard, as aggressive brushing can damage your enamel and irritate your gums.`
+                },
+                {
+                    icon: '🧵', title: 'Floss Every Single Day',
+                    text: `Flossing is just as important as brushing. Food particles and plaque build up between teeth where your toothbrush can't reach. 
+                       Floss at least once a day, ideally before bed. 
+                       Use an 18-inch piece of floss and guide it gently between each tooth using a C-shape motion. 
+                       Regular flossing prevents gum disease, bad breath, and cavities between teeth. 
+                       If regular floss is tricky, try floss picks or a water flosser.`
+                },
+                {
+                    icon: '🥤', title: 'Stay Hydrated with Water',
+                    text: `Drinking plenty of water — especially fluoridated tap water — is one of the easiest things you can do for your oral health. 
+                       Water washes away food debris and bacteria that can cause tooth decay. 
+                       It also helps maintain saliva production. Saliva is your mouth's natural defense against tooth decay. 
+                       Avoid sugary drinks like soda and juice, which feed harmful bacteria in your mouth. 
+                       Drink water after every meal to rinse away acids and food particles.`
+                },
+                {
+                    icon: '🥦', title: 'Eat a Tooth-Friendly Diet',
+                    text: `What you eat directly affects your dental health. 
+                       Eat plenty of calcium-rich foods like dairy products, leafy greens, and almonds to strengthen your tooth enamel. 
+                       Crunchy fruits and vegetables like apples, carrots, and celery stimulate saliva and naturally clean your teeth. 
+                       Limit sugary and acidic foods as they encourage bacterial growth and erode enamel. 
+                       If you do eat sweets, rinse your mouth with water afterward and wait 30 minutes before brushing.`
+                },
+                {
+                    icon: '🪥✨', title: 'Use Mouthwash Daily',
+                    text: `Rinsing with an antibacterial mouthwash adds an extra layer of protection for your oral health. 
+                       Mouthwash reaches areas that brushing and flossing may miss. 
+                       Use a fluoride mouthwash at a different time than brushing — for example, after lunch — to keep fluoride in contact with your teeth longer. 
+                       Swish for 30 to 60 seconds and avoid eating or drinking for 30 minutes afterward. 
+                       Choose alcohol-free mouthwash if you have sensitive gums or dry mouth.`
+                },
+                {
+                    icon: '🚭', title: 'Avoid Tobacco and Smoking',
+                    text: `Smoking and using tobacco products are among the most harmful things you can do to your oral health. 
+                       Tobacco use causes tooth discoloration, bad breath, gum disease, tooth loss, and significantly increases the risk of oral cancer. 
+                       Smoking also slows down the healing process after dental procedures. 
+                       If you currently smoke, seek professional help to quit. Your mouth — and your entire body — will thank you. 
+                       Within just a few weeks of quitting, your gum health begins to improve.`
+                },
+                {
+                    icon: '🦷🩺', title: 'Visit Your Dentist Regularly',
+                    text: `Regular dental check-ups are essential even if your teeth feel fine. 
+                       Visit your dentist at least once every six months for a professional cleaning and examination. 
+                       Dentists can detect early signs of decay, gum disease, and even oral cancer that you might not notice on your own. 
+                       Professional cleanings remove hardened plaque — called tartar — that regular brushing cannot remove. 
+                       Early detection means simpler and less expensive treatment. Don't wait until you have pain to see a dentist.`
+                },
+                {
+                    icon: '😴', title: 'Protect Teeth at Night',
+                    text: `Many people unknowingly grind or clench their teeth during sleep — a condition called bruxism. 
+                       This can wear down enamel, cause tooth sensitivity, jaw pain, and even cracked teeth. 
+                       If you suspect you grind your teeth, ask your dentist about a custom night guard. 
+                       Also, avoid eating or drinking anything sugary right before bed, as saliva production decreases during sleep, 
+                       leaving teeth more vulnerable to acid attacks from bacteria. Always brush before going to sleep.`
+                }
+            ];
+
+            let agCurrent = 0;
+            let agPlaying = false;
+            let agUtter = null;
+            let agSpeed = 1;
+            let agVolume = 1;
+            let agTimer = null;
+            let agElapsed = 0;
+            let agDuration = 0;
+
+            // Estimate speaking duration: ~140 words/min
+            function estimateDur(text) {
+                const words = text.trim().split(/\s+/).length;
+                return Math.round((words / 140) * 60 / agSpeed);
+            }
+
+            function agFormatTime(s) {
+                const m = Math.floor(s / 60);
+                const sec = s % 60;
+                return `${m}:${sec.toString().padStart(2, '0')}`;
+            }
+
+            function agRenderTrackList() {
+                const el = document.getElementById('agTrackList');
+                el.innerHTML = AG_TRACKS.map((t, i) => `
+                <div class="audio-track-item ${i === agCurrent ? 'active-track' : ''}" id="agItem${i}" onclick="agSelectTrack(${i})">
+                    <div class="audio-track-num">${i === agCurrent && agPlaying ? '🔊' : (i + 1)}</div>
+                    <div class="audio-track-item-icon">${t.icon}</div>
+                    <div class="audio-track-item-name">${t.title}</div>
+                    <div class="audio-track-dur">~${Math.ceil(estimateDur(t.text) / 60)}min</div>
+                </div>
+            `).join('');
+            }
+
+            function agUpdateUI() {
+                const t = AG_TRACKS[agCurrent];
+                document.getElementById('agTrackIcon').textContent = t.icon;
+                document.getElementById('agTrackTitle').textContent = t.title;
+                document.getElementById('agTrackSub').textContent = `Dental Health Guide • Tip ${agCurrent + 1} of ${AG_TRACKS.length}`;
+                document.getElementById('agPlayBtn').textContent = agPlaying ? '⏸️' : '▶️';
+                const wf = document.getElementById('agWaveform');
+                if (agPlaying) wf.classList.add('playing'); else wf.classList.remove('playing');
+                agRenderTrackList();
+            }
+
+            function agStartTimer() {
+                agClearTimer();
+                agDuration = estimateDur(AG_TRACKS[agCurrent].text);
+                document.getElementById('agTimeDur').textContent = agFormatTime(agDuration);
+                agTimer = setInterval(() => {
+                    agElapsed = Math.min(agElapsed + 1, agDuration);
+                    const pct = agDuration > 0 ? (agElapsed / agDuration) * 100 : 0;
+                    document.getElementById('agProgressFill').style.width = pct + '%';
+                    document.getElementById('agTimeElapsed').textContent = agFormatTime(agElapsed);
+                }, 1000);
+            }
+
+            function agClearTimer() {
+                clearInterval(agTimer);
+                agTimer = null;
+            }
+
+            function agStop() {
+                if (agUtter) {
+                    window.speechSynthesis.cancel();
+                    agUtter = null;
+                }
+                agClearTimer();
+                agPlaying = false;
+            }
+
+            function agPlay() {
+                if (!window.speechSynthesis) {
+                    alert('Your browser does not support text-to-speech. Please try Chrome or Edge.');
+                    return;
+                }
+                agStop();
+                agElapsed = 0;
+                document.getElementById('agProgressFill').style.width = '0%';
+                document.getElementById('agTimeElapsed').textContent = '0:00';
+
+                const track = AG_TRACKS[agCurrent];
+                agUtter = new SpeechSynthesisUtterance(track.title + '. ' + track.text);
+                agUtter.rate = agSpeed;
+                agUtter.volume = agVolume;
+                agUtter.pitch = 1;
+
+                // Try to pick a nice voice
+                const voices = window.speechSynthesis.getVoices();
+                const preferred = voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes('female'))
+                    || voices.find(v => v.lang.startsWith('en'))
+                    || voices[0];
+                if (preferred) agUtter.voice = preferred;
+
+                agUtter.onend = () => {
+                    agClearTimer();
+                    agPlaying = false;
+                    document.getElementById('agProgressFill').style.width = '100%';
+                    document.getElementById('agTimeElapsed').textContent = agFormatTime(agDuration);
+                    agUpdateUI();
+                    // Auto-advance
+                    setTimeout(() => {
+                        if (agCurrent < AG_TRACKS.length - 1) { agCurrent++; agElapsed = 0; agPlay(); }
+                    }, 1200);
+                };
+                agUtter.onerror = () => { agPlaying = false; agUpdateUI(); };
+
+                window.speechSynthesis.speak(agUtter);
+                agPlaying = true;
+                agStartTimer();
+                agUpdateUI();
+            }
+
+            window.agTogglePlay = function () {
+                if (agPlaying) {
+                    window.speechSynthesis.pause();
+                    agClearTimer();
+                    agPlaying = false;
+                } else {
+                    if (window.speechSynthesis.paused && agUtter) {
+                        window.speechSynthesis.resume();
+                        agStartTimer();
+                        agPlaying = true;
+                    } else {
+                        agPlay();
+                    }
+                }
+                agUpdateUI();
+            };
+
+            window.agNext = function () {
+                agStop();
+                agElapsed = 0;
+                agCurrent = (agCurrent + 1) % AG_TRACKS.length;
+                agUpdateUI();
+            };
+
+            window.agPrev = function () {
+                agStop();
+                agElapsed = 0;
+                agCurrent = (agCurrent - 1 + AG_TRACKS.length) % AG_TRACKS.length;
+                agUpdateUI();
+            };
+
+            window.agSelectTrack = function (idx) {
+                agStop();
+                agElapsed = 0;
+                agCurrent = idx;
+                agUpdateUI();
+                // auto-play on select
+                setTimeout(agPlay, 120);
+            };
+
+            window.agSeek = function (sec) {
+                // SpeechSynthesis doesn't support true seeking; restart from beginning note
+                agElapsed = Math.max(0, Math.min(agElapsed + sec, agDuration));
+                const pct = agDuration > 0 ? (agElapsed / agDuration) * 100 : 0;
+                document.getElementById('agProgressFill').style.width = pct + '%';
+                document.getElementById('agTimeElapsed').textContent = agFormatTime(agElapsed);
+            };
+
+            window.agSetVolume = function (v) {
+                agVolume = parseFloat(v);
+                if (agUtter) agUtter.volume = agVolume;
+            };
+
+            window.agSetSpeed = function (s, btn) {
+                agSpeed = s;
+                document.querySelectorAll('.audio-speed-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                if (agPlaying) { agPlay(); } // restart with new speed
+            };
+
+            // Init
+            document.addEventListener('DOMContentLoaded', function () {
+                // Wait for voices to load
+                if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                    window.speechSynthesis.onvoiceschanged = agRenderTrackList;
+                }
+                agRenderTrackList();
+                agUpdateUI();
+            });
+            // Also run immediately in case DOM is already ready
+            if (document.readyState !== 'loading') {
+                agRenderTrackList();
+                agUpdateUI();
+            }
+        })();
+    </script>
+
+    <!-- Motivational Section -->
+    <section
+        style="max-width: 900px; margin: 60px auto; padding: 40px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(74, 222, 128, 0.1)); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 16px; text-align: center;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <div style="max-width: 120px;">
+                <img src="assets/cartoon-tooth-mascot.svg" alt="Happy Tooth"
+                    style="width: 100%; height: auto; animation: float 4s ease-in-out infinite;" />
+            </div>
+            <div>
+                <h2 style="color: #00d4ff; margin-bottom: 12px; font-size: 24px;">Keep Your Smile Healthy!</h2>
+                <p style="color: rgba(255, 255, 255, 0.8); font-size: 16px; margin: 0;">Follow the tips from your
+                    analysis results and visit your dentist regularly for the best oral health.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">a
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🦷</span>
+                    <span>ORAL CARE-X-AI</span>
+                </a>
+                <p>Advanced AI-powered dental diagnostics for everyone.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="diseases.html">Diseases</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">AI Diagnosis</a></li>
+                    <li><a href="#">Dental Chatbot</a></li>
+                    <li><a href="#">Health Reports</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ORAL CARE-X-AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- Scripts -->
+    <script src="translations.js"></script>
+    <script src="analyze.js"></script>
+    <script src="auth.js"></script>
+    <script src="assets/enhance.js"></script>
+    <script src="assets/chatbot.js"></script>
+    <script>
+        // Init 3D viewer and educational videos after page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            // Inject educational videos
+            if (typeof injectEducationalVideos === 'function') {
+                injectEducationalVideos('eduVideosWrapper');
+            }
+            // Init 3D viewer
+            if (typeof init3DTooth === 'function') {
+                setTimeout(() => init3DTooth('threeDToothViewer'), 300);
+            }
+        });
+
+        // Hook into existing analyze result to show audio button
+        const origShowResults = window.showResults;
+        if (origShowResults) {
+            window.showResults = function (...args) {
+                origShowResults.apply(this, args);
+                const wrap = document.getElementById('audioExplainWrap');
+                if (wrap) wrap.style.display = 'block';
+                if (typeof highlightToothCavity === 'function') highlightToothCavity(true);
+            };
+        }
+    </script>
+</body>
+
+</html>
